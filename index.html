@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F3E8">
+  <title>憶起玩｜樂齡認知遊戲</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="logo">🌱 憶起玩</div>
+    <p>樂齡認知遊戲平台</p>
+  </header>
+
+  <main>
+
+    <section id="home">
+
+      <div class="welcome">
+        <span class="welcome-icon">🌻</span>
+        <h1>今天也來動動腦吧！</h1>
+        <p>每天玩一點，享受快樂的腦力時光。</p>
+      </div>
+
+      <h2>選擇想玩的遊戲</h2>
+
+      <div class="game-grid">
+
+        <button class="game-card pink"
+          onclick="startGame('memory')">
+          <span class="game-icon">🍓</span>
+          <h2>記憶翻牌</h2>
+          <p>找出相同的水果</p>
+          <span class="play-label">開始遊戲 →</span>
+        </button>
+
+        <button class="game-card green"
+          onclick="startGame('number')">
+          <span class="game-icon">🔢</span>
+          <h2>數字排序</h2>
+          <p>按照數字大小點擊</p>
+          <span class="play-label">開始遊戲 →</span>
+        </button>
+
+        <button class="game-card yellow"
+          onclick="startGame('color')">
+          <span class="game-icon">🎨</span>
+          <h2>顏色辨識</h2>
+          <p>找出正確的顏色</p>
+          <span class="play-label">開始遊戲 →</span>
+        </button>
+
+      </div>
+
+      <button class="record-button"
+        onclick="showRecords()">
+        📋 查看遊戲紀錄
+      </button>
+
+    </section>
+
+    <section id="game" hidden>
+
+      <button class="back-button"
+        onclick="goHome()">
+        ← 返回首頁
+      </button>
+
+      <h1 id="game-title"></h1>
+      <p id="game-instruction"></p>
+
+      <div class="game-info">
+        <span>得分：<strong id="score">0</strong></span>
+        <span>時間：<strong id="timer">0</strong> 秒</span>
+      </div>
+
+      <div id="game-board"></div>
+
+      <p id="feedback" role="status"></p>
+
+    </section>
+
+    <section id="result" hidden>
+
+      <div class="result-card">
+        <div class="result-icon">🏆</div>
+        <h1>太棒了！</h1>
+        <p>恭喜您完成今天的挑戰！</p>
+
+        <h2 id="final-score"></h2>
+        <p id="final-time"></p>
+
+        <button onclick="restartGame()">
+          再玩一次
+        </button>
+
+        <button onclick="goHome()">
+          返回首頁
+        </button>
+      </div>
+
+    </section>
+
+    <section id="records" hidden>
+
+      <button class="back-button"
+        onclick="goHome()">
+        ← 返回首頁
+      </button>
+
+      <h1>📋 遊戲紀錄</h1>
+
+      <div id="record-list"></div>
+
+      <button onclick="clearRecords()">
+        清除遊戲紀錄
+      </button>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>🌱 憶起玩 SilverMind</p>
+    <p>陪伴每一位長輩，快樂動動腦。</p>
+    <small>本平台為認知活動工具，非醫療診斷用途。</small>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
